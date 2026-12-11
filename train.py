@@ -116,7 +116,7 @@ def train_GAN_epoch(epoch, train_loader, generator, gen_optimizer, gen_loss, dis
 
 def write_predictions(target_list, predicted_list, epoch):
 
-	output_directory = os.path.join("/scratch/seshadri_c/outputs", "Epoch_" + str(epoch))
+	output_directory = os.path.join("./outputs", "Epoch_" + str(epoch))
 	os.makedirs(output_directory, exist_ok=True)
 
 	for i in range(len(target_list)):
@@ -177,14 +177,14 @@ def training_GAN(train_loader, test_loader, valid_loader, generator, gen_optimiz
 	epoch = 0
 
 	#CHECKPOINT IN SSD SCRATCH
-	generator_checkpoint_dir = "/ssd_scratch/cvit/seshadri_c/GAN/Generator/"
-	discriminator_checkpoint_dir = "/ssd_scratch/cvit/seshadri_c/GAN/Discriminator/"
+	generator_checkpoint_dir = "./checkpoints/GAN/Generator/"
+	discriminator_checkpoint_dir = "./checkpoints/GAN/Discriminator/"
 	os.makedirs(generator_checkpoint_dir, exist_ok=True)
 	os.makedirs(discriminator_checkpoint_dir, exist_ok=True)
 
 	#CHECKPOINT IN SCRATCH
-	generator_checkpoint_duplicate_dir = "/scratch/seshadri_c/GAN/Generator/"
-	discriminator_checkpoint_duplicate_dir = "/scratch/seshadri_c/GAN/Discriminator/"
+	generator_checkpoint_duplicate_dir = "./checkpoints_backup/GAN/Generator/"
+	discriminator_checkpoint_duplicate_dir = "./checkpoints_backup/GAN/Discriminator/"
 	os.makedirs(generator_checkpoint_duplicate_dir, exist_ok=True)
 	os.makedirs(discriminator_checkpoint_duplicate_dir, exist_ok=True)
 

@@ -1,6 +1,6 @@
 # def write_predictions(target_list, predicted_list, epoch):
 
-# 	output_directory = os.path.join("/scratch/seshadri_c/outputs", "Epoch_" + str(epoch))
+# 	output_directory = os.path.join("./outputs", "Epoch_" + str(epoch))
 # 	os.makedirs(output_directory, exist_ok=True)
 
 # 	for i in range(len(target_list)):

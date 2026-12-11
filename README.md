@@ -33,12 +33,11 @@ generator.py           text-conditioned generator
 discriminator.py       text-conditioned discriminator
 dataloader.py          dataset + collate function (images and pre-computed sentence embeddings)
 inference.py           sampling/visualisation helper (largely commented out)
-Image_GAN_train.sh     SLURM-style job script used to launch train.py
-splits/                train / valid / test file lists for the Oxford flowers data
+Image_GAN_train.sh     job script used to launch train.py (add your own scheduler directives / environment)
+splits/                train / valid / test file lists (tab-separated: image path, sentence-embedding .pt path)
 Epoch_380/             100 saved predicted-vs-target sample figures
 generator.png/.pdf     architecture graph of the generator
 discriminator.png/.pdf architecture graph of the discriminator
-GAN_op_file.txt        raw training log
 Deep Conditional Text to Image Generation.pdf / .pptx   project report slides
 docs/                  figures used in this README
 ```
@@ -50,11 +49,12 @@ Commands below are inferred from the scripts; the repo has no requirements file.
 ```bash
 pip install torch torchvision torchsummary numpy matplotlib tqdm
 # 1. download the 102 Flowers images and captions, place images under data/102flowers/images
-# 2. pre-compute 384-d sentence embeddings (.pt files) and update the paths in splits/*.txt
-python train.py        # edit checkpoint / output paths at the top of train.py first
+# 2. pre-compute 384-d sentence embeddings (.pt files) into data/sentence_embeddings/{train,val,test}/00000001.pt, ...
+#    (these are the paths the second column of splits/*.txt expects, relative to the repo root)
+python train.py        # checkpoints go to ./checkpoints and ./checkpoints_backup, samples to ./outputs
 ```
 
-`train.py` resumes from checkpoints if present and writes predicted/target sample figures each epoch. Paths in `train.py` and `splits/` point to the original training machine and must be adapted.
+`train.py` resumes from checkpoints if present and writes predicted/target sample figures each epoch. All paths are relative to the repo root (run from there); change the directory variables in `train.py` if you want them elsewhere.
 
 ## Report and slides
 
