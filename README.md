@@ -134,3 +134,7 @@ Flowers (Nilsback and Zisserman, ICVGIP 2008) and the captions of Reed et al. (C
 
 Original authors: Seshadri Mazumder, Zeeshan Khan, K. N. Amruth Sagar (IIIT Hyderabad, course project CS7.505, instructor Prof. Anoop Namboodiri).
 The previous README is kept at `legacy/README.md`.
+
+## Licence
+
+Code: MIT (see [LICENSE](LICENSE)). Datasets and pretrained models used here keep their own licences; no dataset is redistributed. Trained weights follow the terms of the data they were trained on (see the checkpoint cards).
