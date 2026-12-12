@@ -102,7 +102,7 @@ python generate.py --text "a flower with bright yellow petals and a dark centre"
 
 ## Checkpoints
 
-See [checkpoints/README.md](checkpoints/README.md) (sizes, sha256, model card, link placeholders `TBD-after-upload`).
+See [checkpoints/README.md](checkpoints/README.md) (sizes, sha256, model card, link placeholders hash only (not uploaded)).
 
 ## Repository layout
 
