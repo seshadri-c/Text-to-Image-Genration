@@ -1,0 +1,28 @@
+{
+ "train": {
+  "pairs": 61490,
+  "images": 6149,
+  "classes": 102,
+  "overlap_oxford_trnid": 0,
+  "overlap_oxford_valid": 0,
+  "overlap_oxford_tstid": 6149
+ },
+ "valid": {
+  "pairs": 10200,
+  "images": 1020,
+  "classes": 102,
+  "overlap_oxford_trnid": 0,
+  "overlap_oxford_valid": 1020,
+  "overlap_oxford_tstid": 0
+ },
+ "test": {
+  "pairs": 10200,
+  "images": 1020,
+  "classes": 102,
+  "overlap_oxford_trnid": 1020,
+  "overlap_oxford_valid": 0,
+  "overlap_oxford_tstid": 0
+ },
+ "test_classes_also_in_train": 102,
+ "valid_classes_also_in_train": 102
+}

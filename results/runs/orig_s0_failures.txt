@@ -1,0 +1,16 @@
+0/0	clip=0.129	this yellow color flower, called a ranunculus, has rounded petals that will soon open into a tight bloom, complemented by the fern-like leaves on the stem.
+0/1	clip=0.135	this flower has a long orange petal with a white center
+0/2	clip=0.141	this yellow flower has an outer ring of three large, drooping petals with fine purple veins and an inner ring of smaller petals with ruffled edges.
+0/3	clip=0.143	this flower has a large light red petal with a yellow spot on the center of it
+1/0	clip=0.144	this flat white petal flower has a unique pistil that is a combination of white and yellow.
+1/1	clip=0.145	this cone shaped flower has one white petal that curls around itself.
+1/2	clip=0.146	a white flower with small red lines on the petals.
+1/3	clip=0.153	a large flower with a spiky colored pedals attached to it.
+2/0	clip=0.154	this white and red flower has rounded petals and white stamen.
+2/1	clip=0.155	white cone shaped petals opening up with a yellow stigma sticking out the middle
+2/2	clip=0.155	large puffed petal with a upturned part revealing a yellow pistil with three purple, yellow and white petals portraying a background.
+2/3	clip=0.156	a large flower with white and pink tipped petals with many white stamen.
+3/0	clip=0.156	this flower has petals that are pink with bits of yellow
+3/1	clip=0.157	a smaller flower with white petals with red marks and a long yellowish pistil.
+3/2	clip=0.157	this odd looking flower has petals that are white with red splatting thru with petal.
+3/3	clip=0.157	this flower has long hard looking red petals with white in the middle

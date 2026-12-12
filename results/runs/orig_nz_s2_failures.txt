@@ -1,0 +1,16 @@
+0/0	clip=0.108	this bright pink flower has many small, think petals branching out from the center. below it has large thistles branching out.
+0/1	clip=0.109	this purple flower has 5 petals and clearly visable veins in the petals.
+0/2	clip=0.111	this yellow color flower, called a ranunculus, has rounded petals that will soon open into a tight bloom, complemented by the fern-like leaves on the stem.
+0/3	clip=0.111	a yellow flower with ruffled petals and green sepal supported by a green pedicel.
+1/0	clip=0.114	there is a row of flowers on the central stem, with rounded white petals edged in violet and a cluster of black-tipped white filaments.
+1/1	clip=0.114	a yellow composite flower of asteraceae family with very thin spike-like several yellow petals and central yellow stigmas and stamens.
+1/2	clip=0.115	this vibrant yellow flower is starting to open in the morning sun.
+1/3	clip=0.115	a large flower with wide white petals with veiny yellow underside
+2/0	clip=0.116	this purple, star-shaped flower that appears to be formed of one petal in an unusual shape with prominent, dark purple veins, and also features a white star-shaped stigma at the end of the pistil.
+2/1	clip=0.116	this flower is purple and there is a bee sucking nectar from it.
+2/2	clip=0.116	this flower has ruffled pink petals that fold upwards together
+2/3	clip=0.117	a flower with folded conical white and yellow petals, green sepals, and green pedicel.
+3/0	clip=0.117	a large white trumpet shaped flower with textured, tall, yellow stigma inset in a variegated leaf plant.
+3/1	clip=0.117	a pointy tipped flower with large floppy yellow petals and a green pedicel.
+3/2	clip=0.117	a snowy white flower with a long tan stigma in the center.
+3/3	clip=0.117	the lavender and white petals of this bloom form a tiny pouch which hangs from the light green pedicel and sepal, surrounded by long pointed leaves.

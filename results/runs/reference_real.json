@@ -1,0 +1,17 @@
+{
+ "n_test_images": 1155,
+ "n_train_images": 5878,
+ "n_val_images": 1156,
+ "fid_real_train_all_vs_test": 40.78883361816406,
+ "fid_real_train_subset_vs_test_mean": 47.56348571777344,
+ "fid_real_train_subset_vs_test_std": 0.7766257124892016,
+ "fid_real_val_vs_test": 54.202842712402344,
+ "is_real_test": [
+  3.8254177570343018,
+  0.2632107138633728
+ ],
+ "is_real_train": [
+  3.065783977508545,
+  0.08176247030496597
+ ]
+}

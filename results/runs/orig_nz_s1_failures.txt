@@ -1,0 +1,16 @@
+0/0	clip=0.108	a flower with massive white and yellow striped petals with an opening in the center and yellow pedicel.
+0/1	clip=0.109	this yellow color flower, called a ranunculus, has rounded petals that will soon open into a tight bloom, complemented by the fern-like leaves on the stem.
+0/2	clip=0.110	a large white funnel shape flower with a long yellow stigma.
+0/3	clip=0.112	a large flower with wide white petals with veiny yellow underside
+1/0	clip=0.113	a flower with white petals and a large yellow stigma.
+1/1	clip=0.113	a unique flower with yellow and lavender petals with a brownish stamen.
+1/2	clip=0.113	a large flower with white and pink tipped petals with many white stamen.
+1/3	clip=0.115	a mushroom shaped flower with large puffy green and purple petals.
+2/0	clip=0.116	a large couple of white flowers with a dull yellow stigma.
+2/1	clip=0.117	a large white trumpet shaped flower with textured, tall, yellow stigma inset in a variegated leaf plant.
+2/2	clip=0.119	a smaller flower with white petals with red marks and a long yellowish pistil.
+2/3	clip=0.122	two flowers with white petals and a large yellow stigma.
+3/0	clip=0.122	a large, trumpet-shaped, white flower with a yellow stigma coming from its middle.
+3/1	clip=0.122	a very unique looking flower with a large swooping white petal shaped like bowl and a white and yellow rippled petal fanned vertically behind a yellow stigma.
+3/2	clip=0.123	a large pedaled dark colored flower with dark green leaves.
+3/3	clip=0.123	a cluster of flowers with pink petals and yellow pistils.

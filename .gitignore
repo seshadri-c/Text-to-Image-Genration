@@ -1,8 +1,6 @@
 __pycache__/
 *.pyc
-*.py~
-.DS_Store
-venv/
-*_op_file.txt
-*.out
-checkpoints*/
+*.pt
+*.pth
+checkpoints_staged/
+.pytest_cache/

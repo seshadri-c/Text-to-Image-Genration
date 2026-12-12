@@ -1,0 +1,34 @@
+{
+ "tag": "orig_s0",
+ "ckpt": "best.pt",
+ "ckpt_epoch": 100,
+ "split": "test",
+ "n_real_images": 1155,
+ "n_fake_images": 11550,
+ "fid_all_captions": 302.3069152832031,
+ "fid_one_caption_per_image": 308.3781433105469,
+ "is_mean": 2.141894817352295,
+ "is_std": 0.014728126116096973,
+ "is_real_mean": 3.8034942150115967,
+ "is_real_std": 0.32190263271331787,
+ "clip_fake": {
+  "clip_score_matched": 22.468645095825195,
+  "clip_score_mismatched": 20.633747178367724,
+  "retrieval_R1": 0.038181818181818185,
+  "retrieval_R5": 0.16467532467532467,
+  "retrieval_MRR": 0.12499029564974604,
+  "n_cand": 100
+ },
+ "clip_real": {
+  "clip_score_matched": 27.771095275878906,
+  "clip_score_mismatched": 24.745467695129385,
+  "retrieval_R1": 0.1334199134199134,
+  "retrieval_R5": 0.35913419913419914,
+  "retrieval_MRR": 0.254491838490825,
+  "n_cand": 100
+ },
+ "clip_per_caption_min_max": [
+  0.1289433091878891,
+  0.3154641091823578
+ ]
+}

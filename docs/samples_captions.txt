@@ -1,0 +1,8 @@
+row 1: class_00001: the petals of the flower are pink in color and have a yellow center.
+row 2: class_00003: this flower has purple petals in the shape of a bell, with a star of yellow stamen in the center.
+row 3: class_00005: this flower has a brown center surrounded by layers of long yellow petals with rounded tips.
+row 4: class_00007: this flower is white in color, with petals that are rounded.
+row 5: class_00009: this flower has small, smooth lilac colored petals which are slightly closed.
+row 6: class_00011: this flower is yellow in color, with petals that are oddly shaped.
+row 7: class_00013: this flower has a lot of tall pointy red petals and a middle full of yellow stamen
+row 8: class_00015: this flower has petals that are yellow with a yellow stigma.
