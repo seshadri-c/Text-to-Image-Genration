@@ -5,7 +5,7 @@ course project, rebuilt as a reproducible, honestly evaluated release: pinned en
 split, FID / Inception Score / CLIP-based text-image consistency, three seeds, an ablation, and released checkpoints.
 The original report was qualitative only; **this repo adds the first quantitative numbers, and they are poor**: the model is a
 blurry-blob generator (FID about 300 on unseen classes, against about 48 for real images from other classes).
-The old project files are untouched under `legacy/`.
+The old project files are untouched under `legacy/`. A short technical report is in [docs/REPORT.pdf](docs/REPORT.pdf).
 
 ![8x8 fixed-caption grid of the original model](docs/samples_orig_s0.png)
 

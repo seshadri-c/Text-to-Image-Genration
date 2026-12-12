@@ -1,0 +1,114 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,graphicx,amsmath,hyperref,caption,microtype}
+\setlength{\parskip}{0.4em}\setlength{\parindent}{0pt}
+\title{A Quantitative Re-evaluation of a Text-Conditioned DC-GAN\\on Oxford 102 Flowers}
+\author{Seshadri Mazumder, Zeeshan Khan, K. N. Amruth Sagar\\
+{\small IIIT Hyderabad, course project CS7.505, instructor Prof. Anoop Namboodiri}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We revisit a 2021 course project, a small text-conditioned DC-GAN generating 64$\times$64 flower images from 384-d sentence embeddings, whose original report was qualitative only. We rebuild it with a class-disjoint train/validation/test split, FID, Inception Score and CLIP-based text-image consistency, three seeds, and an ablation. The numbers are poor: on 20 unseen test classes the original configuration reaches FID $300.0\pm6.1$ (1 caption per image, $n=1155$), against about 48 for real images of other classes. Three findings explain this. The generator ignores its noise input because of a convolution configuration bug. The KL regression term, not the adversarial term, carries the model. All runs are under-trained relative to the original 380+ epochs. This report documents the protocol, the results and the limitations; it does not claim a competitive generator.
+\end{abstract}
+
+\section{Introduction}
+The original project followed Reed et al.\ (ICML 2016) in conditioning a DC-GAN on a sentence embedding. Its evaluation consisted of a few sample triples, and its train/validation/test lists shared all 102 flower classes. The v2 release adds a reproducible evaluation without changing the model architecture. Everything below is taken from the repository's README, \texttt{docs/PROTOCOL.md}, \texttt{results/} and \texttt{checkpoints/README.md}.
+
+\section{Method}
+\textbf{Generator and discriminator.} The generator maps a 100-d noise vector and a 384-d sentence embedding to a 64$\times$64 RGB image; it has about 151\,M parameters, dominated by a fully connected 12288$\times$12288 output layer. The discriminator is a residual LeakyReLU stack without normalisation, with sigmoid and \texttt{BCELoss}. The architecture is identical to the original.
+
+\textbf{Losses.} The original generator loss is $\mathrm{KL}+\mathrm{BCE}$, where the ``KL'' term is $\mathrm{KLDiv}(\log\mathrm{softmax}(G(z,t)),\log\mathrm{softmax}(x))$ over the 12,288 flattened pixel values. This is a softmax-normalised image-regression loss rather than a distribution matching term. The discriminator uses BCE on real and fake. Optimisers are Adam with learning rate $10^{-4}$ (G) and $10^{-5}$ (D), batch size 512.
+
+\textbf{Variants.} \texttt{orig}: original model and loss. \texttt{bce}: ablation with BCE-only generator loss, everything else identical. \texttt{orig\_nz}: original loss with the noise path repaired (extra experiment). \texttt{std}: BCE-only with a conventional GAN recipe (Adam $2\cdot10^{-4}$, $\beta_1=0.5$, working noise, generator in train mode in the discriminator step; extra experiment). Quirks of the original, such as the generator in \texttt{eval()} mode during the discriminator step, are deliberately kept in \texttt{orig}.
+
+\section{Data and class-disjoint protocol}
+We use Oxford 102 Flowers (8,189 images, 102 classes) with the captions of Reed et al.\ (10 per image). The original project's lists were Oxford's image-level \texttt{setid.mat} lists with the roles swapped, and all 102 classes occur in all three lists, so the model had seen the species of every ``test'' sentence. We instead use the class split of the text-to-image literature.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrl}\toprule
+split & classes & images & captions & role\\\midrule
+train & 62 & 5,878 & 58,780 & fit G and D\\
+val & 20 & 1,156 & 11,560 & checkpoint selection (best FID, 5,000 fixed captions)\\
+test & 20 & 1,155 & 11,550 & final numbers only\\\bottomrule
+\end{tabular}
+\caption{Class-disjoint split. Test classes are never used in training or selection.}
+\end{table}
+
+The training budget (100 epochs, about 11.5k iterations) was fixed in advance. Validation FID is computed every 5 epochs and the epoch with the lowest value is evaluated on test. Three seeds (0, 1, 2) are run per variant. One image is generated for every test caption (11,550 images) with the generator in \texttt{eval()} mode and a fixed noise seed.
+
+\textbf{Metrics.} FID uses \texttt{torchmetrics} (2048-d Inception features, 64$\times$64 uint8 images upsampled to 299$\times$299) against all 1,155 real test images. It is reported with 1,155 generated images (one caption per image) and with all 11,550; only numbers with the same $n$ should be compared. Inception Score is computed with 10 splits. For text-image consistency we use CLIP ViT-B/32 on images upsampled to 224: the CLIP score (100$\times$cosine) with the matched and with a mismatched caption, and retrieval of the own caption among 99 captions from other classes (R@1, R@5; chance R@1 $=0.01$). The same quantities are computed for real test images as a reference. Std is the population std over $n=3$ seeds.
+
+\section{Text encoder choice}
+The original report states only ``BERT \ldots 384 dimensional embedding''; the encoding script is not in the repository, and BERT-base would be 768-d. We therefore use \texttt{sentence-transformers/all-MiniLM-L6-v2} (384-d, L2-normalised). This is our documented choice, not a recovery of the original encoder. The original embeddings cannot be recovered, so the numbers here are not comparable to the 2021 run, even qualitatively.
+
+\section{Results}
+Table~\ref{tab:res} gives test-split results on unseen classes. Lower FID is better; higher IS, CLIP and retrieval are better.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc}\toprule
+metric & orig & bce & orig\_nz & std\\\midrule
+FID, 1 caption/image ($n$=1155) & 300.0$\pm$6.1 & 447.3$\pm$18.0 & 330.4$\pm$26.0 & 404.7$\pm$37.8\\
+FID, all captions ($n$=11550) & 294.9$\pm$5.4 & 447.3$\pm$18.0 & 329.5$\pm$26.4 & 404.0$\pm$37.7\\
+Inception Score & 1.84$\pm$0.22 & 1.00$\pm$0.00 & 1.21$\pm$0.09 & 1.13$\pm$0.06\\
+CLIP score, matched & 20.80$\pm$1.19 & 18.31$\pm$0.55 & 17.96$\pm$0.84 & 17.62$\pm$1.44\\
+CLIP score, mismatched & 19.14$\pm$1.07 & 18.30$\pm$0.55 & 17.22$\pm$0.37 & 17.61$\pm$1.44\\
+Retrieval R@1 (1 of 100) & 0.034$\pm$0.003 & 0.010$\pm$0.000 & 0.019$\pm$0.006 & 0.010$\pm$0.001\\
+Retrieval R@5 (1 of 100) & 0.149$\pm$0.012 & 0.050$\pm$0.001 & 0.087$\pm$0.026 & 0.049$\pm$0.001\\
+Selected epoch & 70$\pm$21 & 43$\pm$37 & 50$\pm$4 & 30$\pm$14\\\bottomrule
+\end{tabular}
+\caption{Unseen-class test split, mean $\pm$ std over 3 seeds per variant.}\label{tab:res}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc}\toprule
+real-image reference & IS & CLIP matched / mismatched & R@1 & R@5\\\midrule
+real test images & 3.80 & 27.77 / 24.75 & 0.133 & 0.359\\\bottomrule
+\end{tabular}
+\caption{Real-image reference with the same extractors.}
+\end{table}
+
+\textbf{Real-vs-real FID floor.} Real train images ($n=5878$) against real test ($n=1155$): 40.79. Random 1,155-image subsets of real train against real test: $47.56\pm0.78$ (5 draws). Real val ($n=1156$) against real test: 54.20. These are different flower classes, so the floor also reflects class mix; a perfect generator for unseen classes would still sit in roughly this range at this sample size.
+
+Only \texttt{orig} separates from chance on retrieval (R@1 0.034 vs.\ 0.01), and even it is far from the real-image 0.133. The \texttt{bce} and \texttt{std} variants are at chance.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.78\linewidth]{../samples_orig_s0.png}
+\caption{Fixed-caption 8$\times$8 grid of the original configuration (seed 0, selected epoch). Each row is one caption of an unseen test class; each column uses a different noise seed. The columns are identical because the generator ignores its noise input.}\label{fig:grid}
+\end{figure}
+
+\section{Findings}
+\textbf{The noise path is ignored (Conv1d bug).} All nine noise \texttt{Conv1d} layers in the original generator use kernel 1, stride 3, padding 1 on a length-1 sequence. The only output position is therefore a zero-padding position, and the noise is multiplied by nothing. The original generator is a deterministic function of the sentence embedding, which a unit test asserts. Measured per-pixel std over 8 noise draws (0--255 scale) is 0.0 for \texttt{orig} and \texttt{bce}, visible as identical columns in Fig.~\ref{fig:grid}. Repairing the path (\texttt{orig\_nz}, padding 0) did not help: FID is worse (330 vs.\ 300) and the trained generator still nearly ignores the noise (diversity 0.8 of 255 for seeds 0 and 1), since the regression term rewards a deterministic output.
+
+\textbf{The KL term carries the model.} With the original optimiser settings the discriminator loss sits at $\ln 2=0.693$ for the whole run, so the discriminator provides almost no signal. Removing the KL term (\texttt{bce}) yields a collapsed generator: the same noise-texture image for every caption, IS 1.00, FID 447, retrieval at chance. The original model is in effect a text-to-image regressor with a weak GAN term. A conventional recipe (\texttt{std}) did not repair this: the discriminator saturated after a few epochs (BCE loss in the thousands for seed 1) and outputs are noise textures (FID $404.7\pm37.8$). We did not tune it; the discriminator design (no normalisation, sigmoid with \texttt{BCELoss}) is a plausible but untested cause, and this is a negative result, not a claim about cGANs.
+
+\textbf{Under-training.} Validation FID is still decreasing at epoch 100 for several runs (Fig.~\ref{fig:curves}), and the original run used more than 380 epochs. The 100-epoch budget was fixed in advance and not tuned on test. The selected epochs in Table~\ref{tab:res} vary widely between seeds, which also reflects noisy validation FID.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.95\linewidth]{../curves.png}
+\caption{Validation FID (log scale) every 5 epochs, one line per seed and variant (\texttt{docs/curves.png}).}\label{fig:curves}
+\end{figure}
+
+\textbf{Failure cases.} The 16 test captions with the lowest CLIP score per run are stored in \texttt{results/runs/}. Multi-colour or structurally specific descriptions (e.g.\ drooping veined petals, cone-shaped white petals) map to a generic blob of the dominant colour: the model captures colour and rough layout, not petal shape or fine structure.
+
+\textbf{Old split.} The 2021 splits overstated generalisation, since every class was seen in training; no quantitative comparison with the 2021 run is possible.
+
+\section{Limitations}
+\begin{itemize}\setlength\itemsep{0pt}
+\item FID at $n=1155$ is noisy and biased upward (rank-deficient covariance of 2048-d features); differences of a few FID points are not meaningful, and seed std is up to 38. Compare against the seed std and the real-vs-real floor.
+\item Only 20 test classes, one 100-epoch budget, three seeds, no human evaluation.
+\item CLIP on 64$\times$64 images is a weak proxy: real images reach only R@1 $=0.133$.
+\item Validation FID uses 5,000 captions of 20 classes, a small reference set, to select the epoch.
+\item Diversity (several samples per caption) is measured only on a few runs and is zero by construction for the original configuration.
+\item Runs are not bit-reproducible: cuDNN benchmark mode is on, so non-deterministic kernels mean reruns with the same seed reproduce the numbers only approximately.
+\item The \texttt{orig} configuration preserves the original's quirks on purpose, so our results characterise that design, not GAN text-to-image synthesis in general.
+\end{itemize}
+
+\section{Reproducibility}
+The environment is pinned (Python 3.10, torch 2.5.1 with CUDA 12.1, constraints file). Each run used one NVIDIA RTX 2080 Ti for roughly 1 to 2 hours for 100 epochs. Data are not redistributed: download Oxford 102 Flowers and the Reed et al.\ captions with \texttt{scripts/download\_data.sh} (see \texttt{docs/DATA\_LICENCES.md}), then \texttt{scripts/prepare\_data.py} builds the 64$\times$64 cache and MiniLM embeddings from the class-disjoint lists in \texttt{splits/}. \texttt{scripts/run\_all.sh} trains and evaluates three seeds per configuration, \texttt{scripts/aggregate.py} writes \texttt{results/RESULTS.md}, and per-run JSON is in \texttt{results/runs/} and \texttt{results/histories/}. Training data order, noise and initialisation are seeded and the evaluation noise seed is fixed. Generator-only checkpoints (12 files, about 640\,MB each) are described with sha256 hashes in \texttt{checkpoints/README.md}; at the time of writing, upload of most is pending, so links there are placeholders. Unit tests run on CPU.
+
+\section*{References}
+\small
+Reed et al., Generative Adversarial Text to Image Synthesis, ICML 2016. Nilsback and Zisserman, Automated Flower Classification over a Large Number of Classes, ICVGIP 2008. Reed et al., Learning Deep Representations of Fine-Grained Visual Descriptions, CVPR 2016.
+\end{document}
